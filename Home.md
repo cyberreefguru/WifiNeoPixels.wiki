@@ -27,8 +27,15 @@ The client accepts the following commands:
 	void bpm(uint32_t duration, uint8_t fps);
 	void juggle(uint32_t duration, uint8_t fps);
 
+## How to Send Commands
+Commands are sent to the client via jSON using an MQTT channel.  Each client is registered with the MQTT server and subscribed to the following channels:
 
+`crg/led/all`
+`crg/led/node/x` - where "x" is the node number
 
+You can have up to 255 nodes.  Commands sent to the "all" channel are acted upon by all listening nodes.  Commands send to the "node" channel are only acted upon by the "receiving" node.
+
+The IP address of the MQTT server, SSID and password for WIFI, and node ID are set using a serial console accessible via USB.  The console is 115.2K/8/N/1.
 
 
 
