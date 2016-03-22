@@ -4,35 +4,29 @@ Hello.  Welcome to the WIKI for the Node MCU LED Client.  This software allows y
 # API
 The client accepts the following commands:
 
-#define CMD_FILL                0x01	// Fills strip with specified color
-#define CMD_FILL_PATTERN        0x02	// Fills strip with specified pattern
-#define CMD_SET_PIXEL		0x03	// Sets specific pixel specified color
-#define CMD_SHOW		0x04	// Shows pixels
+	void setPixel(int16_t index, CRGB color, uint8_t show);
+    void fill(CRGB color, uint8_t show);
+    void fillPattern(uint8_t pattern, CRGB onColor, CRGB offColor);
 
-// Basic Animations
-#define CMD_PATTERN 		0x11	// Fills with pattern and rotates pattern
-#define CMD_SCROLL		0x12	// Scrolls pattern across strip
-#define CMD_BOUNCE		0x13 	// Bounces pattern back and forth
-#define CMD_MIDDLE		0x14	// Starts in middle and fills out
-#define CMD_RANDOM_FLASH        0x15	// Randomly flashes pixels
-#define	CMD_FADE		0x16	// Fades pixels
-#define CMD_STROBE		0x17	// Rapid flash pixels
-#define CMD_LIGHTNING		0x18	// Simulates lightning
-#define CMD_STACK		0x19	// Progressively stacks pixels
-#define CMD_FILL_RANDOM		0x1A	// Randomly fills pixels
+    void rotatePattern(uint16_t repeat, uint32_t duration, uint8_t pattern, uint8_t direction, CRGB onColor, CRGB offColor, uint32_t onTime, uint32_t offTime);
+    void scrollPattern(uint16_t repeat, uint32_t duration, uint8_t pattern, uint8_t patternLength, uint8_t direction, CRGB onColor, CRGB offColor, uint32_t onTime, uint32_t offTime, uint8_t clearAfter, uint8_t clearEnd);
+    void bounce(uint16_t repeat, uint32_t duration, uint8_t pattern, uint8_t patternLength, uint8_t direction, CRGB onColor, CRGB offColor, uint32_t onTime, uint32_t offTime, uint32_t bounceTime, uint8_t clearAfter, uint8_t clearEnd);
+    void middle(uint16_t repeat, uint32_t duration, uint8_t direction, CRGB onColor, CRGB offColor, uint32_t onTime, uint32_t offTime, uint8_t clearAfter, uint8_t clearEnd);
+    void randomFlash(uint16_t repeat, uint32_t duration, uint32_t onTime, uint32_t offTime, CRGB onColor, CRGB offColor);
+    void fade(uint8_t direction, uint8_t fadeIncrement, uint32_t time, CRGB color);
+    void strobe(uint16_t repeat, uint32_t duration, CRGB onColor, CRGB offColor, uint32_t onTime, uint32_t offTime );
+    void lightning(uint16_t repeat, uint32_t duration, CRGB onColor, CRGB offColor);
 
-// Advanced Functions
-#define CMD_RAINBOW             0x20
-#define CMD_RAINBOW_FADE        0x21
-#define CMD_CONFETTI            0x22
-#define CMD_CYLON               0x23
-#define CMD_BPM                 0x24
-#define CMD_JUGGLE              0x25
+    void stack(uint16_t repeat, uint32_t duration, uint8_t direction, CRGB onColor, CRGB offColor, uint32_t onTime, uint8_t clearEnd);
+    void fillRandom(uint16_t repeat, uint32_t duration, CRGB onColor, CRGB offColor, uint32_t onTime, uint32_t offTime, uint8_t clearAfter, uint8_t clearEnd);
 
-// Administrative Functions
-#define CMD_SET_FPS             0x30
-#define CMD_SET_HUE_UPDATE_TIME   0x31
-#define CMD_SET_INTENSITY	  0x32
+    void rainbow(uint32_t duration, uint8_t glitterProbability, CRGB glitterColor, uint8_t fps);
+    void rainbowFade(uint32_t duration, uint8_t fps);
+	void confetti(uint32_t duration, CRGB color, uint8_t fadeBy, uint8_t fps);
+	void cylon(uint16_t repeat, uint32_t duration, CRGB color, uint32_t fadeTime, uint8_t fps);
+	void bpm(uint32_t duration, uint8_t fps);
+	void juggle(uint32_t duration, uint8_t fps);
+
 
 
 
