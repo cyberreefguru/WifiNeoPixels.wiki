@@ -41,34 +41,34 @@ The IP address of the MQTT server, SSID and password for WIFI, and node ID are s
 
 The JSON properties are as follows:
 
-`#define	KEY_CMD						"cmd"`
-`#define KEY_NOTIFY_ON_COMPLETE		"noc"`
-`#define KEY_RELAY					"rly"`
-`#define KEY_RELAY_NODES				"rn"`
-`#define KEY_FPS						"fps"`
-`#define KEY_UPDATE_TIME				"udtime"`
-`#define KEY_PATTERN					"p"`
-`#define KEY_PATTERN_LENGTH			"pl"`
-`#define KEY_DURATION				"d"`
-`#define KEY_REPEAT					"r"`
-`#define KEY_DIRECTION				"dir"`
-`#define KEY_FADE_BY					"fb"`
-`#define KEY_PROBABILITY				"pwin"`
-`#define KEY_CLEAR_AFTER				"ca"`
-`#define KEY_CLEAR_END				"ce"`
-`#define KEY_ON_COLOR				"onc"`
-`#define KEY_OFF_COLOR				"offc"`
-`#define KEY_ON_TIME					"ont"`
-`#define KEY_OFF_TIME				"offt"`
-`#define KEY_BOUNCE_TIME				"bt"`
-`#define KEY_FADE_TIME				"ft"`
-`#define KEY_FADE_INCREMENT			"fi"`
-`#define KEY_STATUS					"st"`
-`#define KEY_NODE_ID					"nid"`
-`#define KEY_INTENSITY				"i"`
-`#define KEY_INDEX					"idx"`
-`#define KEY_SHOW					"s"`
-`#define KEY_UNIQUE_ID				"uid"`
+> `#define	KEY_CMD						"cmd"`
+> `#define KEY_NOTIFY_ON_COMPLETE		"noc"`
+> `#define KEY_RELAY					"rly"`
+> `#define KEY_RELAY_NODES				"rn"`
+> `#define KEY_FPS						"fps"`
+> `#define KEY_UPDATE_TIME				"udtime"`
+> `#define KEY_PATTERN					"p"`
+> `#define KEY_PATTERN_LENGTH			"pl"`
+> `#define KEY_DURATION				"d"`
+> `#define KEY_REPEAT					"r"`
+> `#define KEY_DIRECTION				"dir"`
+> `#define KEY_FADE_BY					"fb"`
+> `#define KEY_PROBABILITY				"pwin"`
+> `#define KEY_CLEAR_AFTER				"ca"`
+> `#define KEY_CLEAR_END				"ce"`
+> `#define KEY_ON_COLOR				"onc"`
+> `#define KEY_OFF_COLOR				"offc"`
+> `#define KEY_ON_TIME					"ont"`
+> `#define KEY_OFF_TIME				"offt"`
+> `#define KEY_BOUNCE_TIME				"bt"`
+> `#define KEY_FADE_TIME				"ft"`
+> `#define KEY_FADE_INCREMENT			"fi"`
+> `#define KEY_STATUS					"st"`
+> `#define KEY_NODE_ID					"nid"`
+> `#define KEY_INTENSITY				"i"`
+> `#define KEY_INDEX					"idx"`
+> `#define KEY_SHOW					"s"`
+> `#define KEY_UNIQUE_ID				"uid"`
 
 
 
