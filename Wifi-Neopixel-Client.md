@@ -2,6 +2,58 @@
 
 Hello.  Welcome to the WIKI for the Node MCU LED Client.  This software allows you to control a strip/string of LEDs using JSON.
 
+# Prerequisites
+
+You will need:
+
+* Arduino JSON
+* FastLED
+* MQTT Arduino
+
+You will also need an MQTT Server like [moquitto](http://www.mosquitto.org)
+
+# Hardware
+
+The software has only been tested with [Node MCU](http://www.nodemcu/index_en.html).  Other ESP8266 boards will likely work, but I don't have them to test.  If you have success, please report back.
+
+You can power between 10-20 LEDs from normal USB port for testing.  Anything more requires an external power supply.  +5 can be provided to "vin" and run to the LEDs.
+
+The data stream is on `D8` of the Node MCU board.  This is changeable in the source code if required
+
+# Compiling
+The software can be easily compiled using Eclipse and the Arduino plug-in.  Clone the repository, import the project to Eclipse, add the required libraries (FastLED, Arduino JSON, and MQTT Arduino), and click compile.
+
+Some day when I'm adventurous, I will fully document the process for setting up Eclipse and compiling, but for now YMMV.
+
+# Configuring
+Out of the box, the client is filled with default information.  You will need to configure the client to get on your WIFI and connect to your MQTT server. To configure the client, connect the Node MCU to your computer via a USB cable.  Launch your favorite serial control, and connect using 155.2K baud, 8/N/1 settings.  Press return and you should see the menu.
+
+    COMMAND MODE:
+    C - Change Node ID
+    L - Number of LEDs
+    I - Change Server IP
+    S - Change SSID
+    P - Change Password
+    D - Dump Configuration
+    E - Save to Flash
+    Q - Quit
+
+The commands are pretty self explanatory.
+
+**NOTE: **Please make sure you save the configuration to flash before exiting.  Otherwise, all your changes will be lost.
+
+Cycle power after you are done changing settings.  **NOTE:** I could not get the chip to reliable reset after configuration, so it locks up with a rapidly flashing LED until the power is cycled.  This guarantees a clean reset.
+
+## How to Send Commands
+Commands are sent to the client via an MQTT channel.  Each client is registered with the MQTT server and subscribed to the following channels:
+
+    crg/led/all
+    crg/led/node/x - where "x" is the node number
+
+You can have up to 255 nodes.  Commands sent to the "all" channel are acted upon by all listening nodes.  Commands send to the "node" channel are only acted upon by the "receiving" node.
+
+Commands are JSON as described below.  Simply provide a key and value for each required parameter and send the command.  The Node Red node linked above can send all command with all the parameters.  By manipulating the values, you can get some very interesting effects.  
+
 # API
 The client accepts the following commands:
 
@@ -27,16 +79,6 @@ The client accepts the following commands:
 	void cylon(uint16_t repeat, uint32_t duration, CRGB color, uint32_t fadeTime, uint8_t fps);
 	void bpm(uint32_t duration, uint8_t fps);
 	void juggle(uint32_t duration, uint8_t fps);
-
-## How to Send Commands
-Commands are sent to the client via jSON using an MQTT channel.  Each client is registered with the MQTT server and subscribed to the following channels:
-
-    crg/led/all
-    crg/led/node/x - where "x" is the node number
-
-You can have up to 255 nodes.  Commands sent to the "all" channel are acted upon by all listening nodes.  Commands send to the "node" channel are only acted upon by the "receiving" node.
-
-The IP address of the MQTT server, SSID and password for WIFI, and node ID are set using a serial console accessible via USB.  The console is 115.2K/8/N/1.
 
 ## JSON
 
