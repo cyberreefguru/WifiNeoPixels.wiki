@@ -6,9 +6,9 @@ Hello.  Welcome to the WIKI for the Node MCU LED Client.  This software allows y
 
 You will need:
 
-* Arduino JSON
-* FastLED
-* MQTT Arduino
+* [Fast LED](http://fastled.io)
+* [Arduino JSON](https://github.com/bblanchon/ArduinoJson)
+* [MQTT Arduino Client](http://pubsubclient.knolleary.net)
 
 You will also need an MQTT Server like [moquitto](http://www.mosquitto.org)
 
