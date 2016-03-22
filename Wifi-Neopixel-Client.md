@@ -52,7 +52,7 @@ Commands are sent to the client via an MQTT channel.  Each client is registered 
 
 You can have up to 255 nodes.  Commands sent to the "all" channel are acted upon by all listening nodes.  Commands send to the "node" channel are only acted upon by the "receiving" node.
 
-Commands are JSON as described below.  Simply provide a key and value for each required parameter and send the command.  The Node Red node linked above can send all command with all the parameters.  By manipulating the values, you can get some very interesting effects.  
+Commands are JSON as described below.  Simply provide a key and value for each required parameter and send the command.  The Node Red [node](https://github.com/cyberreefguru/node-red/tree/master/nodes/node-red-contrib-led-animator) can send all commands with all the parameters.  By manipulating the values, you can get some very interesting effects.  
 
 # API
 The client accepts the following commands:
