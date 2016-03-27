@@ -13,3 +13,6 @@ Specials thanks to the following teams:
 * [MQTT Arduino Client](http://pubsubclient.knolleary.net)
 
 Their **amazing** work made this project possible at light speed. Kudos to them.
+
+# Use
+To use the client, please check out the [client](https://github.com/cyberreefguru/WifiNeoPixels/wiki/Wifi-Neopixel-Client) documentation.  I hope the documentation will get better over time.
