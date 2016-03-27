@@ -3,7 +3,7 @@ Hello.  Welcome to the WIKI for the [Node MCU](http://nodemcu.com/index_en.html)
 
 The client documentation is found [here](https://github.com/cyberreefguru/WifiNeoPixels/wiki/Wifi-Neopixel-Client).
 
-The server is currently provided via a [Node Red](http://nodered.org) node, found [here](https://github.com/cyberreefguru/node-red/tree/master/nodes/node-red-contrib-led-animator);
+The server is currently provided via a [Node Red](http://nodered.org) node, found [here](https://github.com/cyberreefguru/node-red-contrib-led-animator).  Some day I might create a server using Arduino or Raspberry Pi.
 
 # Special Thanks
 Specials thanks to the following teams:
