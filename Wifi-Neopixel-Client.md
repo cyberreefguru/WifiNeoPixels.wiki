@@ -60,7 +60,10 @@ You can have up to 255 nodes, though it hasn't been tested with that many.
 
 ## Command Syntax
 
-Commands are JSON formatted [strings](https://github.com/cyberreefguru/WifiNeoPixels/wiki/Command-Structure).  The detailed JSON properties are described in detail [here](https://github.com/cyberreefguru/WifiNeoPixels/wiki/Command-Structure). Simply provide a key and value for each required property and send the command.  
+Commands are JSON formatted [strings](https://github.com/cyberreefguru/WifiNeoPixels/wiki/Command-Structure).  The detailed JSON properties are described in detail [here](https://github.com/cyberreefguru/WifiNeoPixels/wiki/Command-Structure). Simply provide a key and value for each required property and send the command.  Here are some examples:
+
+`{"cmd":1,"uid":79085949,"noc":1,"rly":0,"s":0,"idx":0,"p":1,"pl":NaN,"d":0,"r":0,"dir":0,"fb":200,"pwin":0,"ca":0,"ce":0,"onc":255,"offc":0,"ont":250,"offt":250,"bt":250,"ft":250,"fi":25,"fps":120,"udtime":20,"i":200}
+crg/led/resp/1 {"cmd":94,"nid":1,"uid":79085949,"st":1}`
 
 I have created a Node Red [node](https://github.com/cyberreefguru/node-red/tree/master/nodes/node-red-contrib-led-animator) node that can send all commands with all the parameters.  By manipulating the values, you can get some very interesting effects. See recommended command values [here](https://github.com/cyberreefguru/WifiNeoPixels/wiki/Recommended-Settings).
 
