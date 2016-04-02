@@ -114,3 +114,7 @@ The JSON properties are as follows:
     uid = unique ID
 
 Match the JSON keys to the variable specified by the C signatures.  The node-red element helps allow in understanding the code.
+
+# Recommended Setting
+
+The [recommended](https://github.com/cyberreefguru/WifiNeoPixels/wiki/Recommended-Settings) settings for some of the functions can be found here.
