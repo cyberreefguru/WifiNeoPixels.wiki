@@ -43,3 +43,10 @@ Getting the setting adjusted for any specific routine can be a little challengin
   * Clear End - true sets string to off color at end; false leave string as is. If you use repeat or duration, this should be true or you won't see any change after the first run.
   * On Color = <any>; 
   * Off Color = <any>; non-black makes interesting contrast
+
+* Beats Per Minute
+  * Hue Update Time = 1-20; higher is longer between hue updates
+  * On Time = 10-20; higher is longer between updates; large number causes flickering
+
+* Juggle
+  * On Time = 1-20; Higher is longer between updates
