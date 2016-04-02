@@ -56,7 +56,7 @@ Each client is registers with the MQTT server upon power up and subscribes to th
     crg/led/resp/x - where "x" is the node ID; only the node with this node ID will publish to this channel
     crg/led/reg - sends a message to this channel when powered up and ready to receive messages
 
-You can have up to 255 nodes, though is hasn't been tested with that many.
+You can have up to 255 nodes, though it hasn't been tested with that many.
 
 ## Command Syntax
 
