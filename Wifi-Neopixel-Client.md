@@ -10,7 +10,7 @@ You will need:
 * [Arduino JSON](https://github.com/bblanchon/ArduinoJson)
 * [MQTT Arduino Client](http://pubsubclient.knolleary.net)
 
-You will also need an MQTT Server like [moquitto](http://www.mosquitto.org)
+You will also need an MQTT Server like [mosquitto](http://www.mosquitto.org)
 
 # Hardware
 
@@ -38,21 +38,45 @@ Out of the box, the client is filled with default information.  You will need to
     E - Save to Flash
     Q - Quit
 
-The commands are pretty self explanatory.
+The setup menu options should be self explanatory.  If you need help, well, find a different hobby ;)
 
-**NOTE: **Please make sure you save the configuration to flash before exiting.  Otherwise, all your changes will be lost.
+**NOTE:** Please make sure you save the configuration to flash before exiting.  Otherwise, all your changes will be lost.
 
-Cycle power after you are done changing settings.  **NOTE:** I could not get the chip to reliable reset after configuration, so it locks up with a rapidly flashing LED until the power is cycled.  This guarantees a clean reset.
+**NOTE:** I could not get the chip to reliably reset after configuration, so it locks up with a rapidly flashing LED until the power is cycled.  This guarantees a clean reset.  So, cycle power after you are done changing settings.  
+
+# Commands
+
+## Channels
+Commands are sent to the client via an MQTT channel. Please see the instructions on the [Mosquitto](http://www.mosquitto.org) website for setting up MQTT if you don't already have one.
+
+Each client is registers with the MQTT server upon power up and subscribes to the following channels:
+
+    crg/led/all - all nodes accept and respond to commands sent to this channel
+    crg/led/node/x - where "x" is the node ID; only the node with this node ID will respond to the command
+    crg/led/resp/x - where "x" is the node ID; only the node with this node ID will publish to this channel
+    crg/led/reg - sends a message to this channel when powered up and ready to receive messages
+
+You can have up to 255 nodes, though is hasn't been tested with that many.
+
+## Command Syntax
+
+Commands are JSON formatted strings.  The detailed JSON attributes are described in detail here. Simply provide a key and value for each required parameter and send the command.  
+
+I have created a Node Red [node](https://github.com/cyberreefguru/node-red/tree/master/nodes/node-red-contrib-led-animator) node that can send all commands with all the parameters.  By manipulating the values, you can get some very interesting effects. See recommended command values [here](https://github.com/cyberreefguru/WifiNeoPixels/wiki/Recommended-Settings).
 
 ## How to Send Commands
-Commands are sent to the client via an MQTT channel.  Each client is registered with the MQTT server and subscribed to the following channels:
 
-    crg/led/all
-    crg/led/node/x - where "x" is the node number
+To send commands to all nodes at the same time, publish a command string to the `crg/led/all` channel.
 
-You can have up to 255 nodes.  Commands sent to the "all" channel are acted upon by all listening nodes.  Commands send to the "node" channel are only acted upon by the "receiving" node.
+To send commands to a specific node, publish a command string to the `crg/led/node/x` channel, where x is the node you wan to receive the command.
 
-Commands are JSON as described below.  Simply provide a key and value for each required parameter and send the command.  The Node Red [node](https://github.com/cyberreefguru/node-red/tree/master/nodes/node-red-contrib-led-animator) can send all commands with all the parameters.  By manipulating the values, you can get some very interesting effects.  
+If you send, Notify on Complete, the node will respond with a response string on the `crg/led/resp/x` channel, where x is the node you sent the command to.
+
+The response string will have the following variables set:
+* cmd = CMD_COMPLETE (0x5E)
+* nid = the node's node ID
+* uid = unique ID sent with the original command; you can use this to associate completion messages with command messages.
+* st = status of command; STATUS_SUCCESS (0x01) | STATUS_ERROR (0x10)
 
 # API
 The client accepts the following commands:
@@ -81,40 +105,15 @@ The client accepts the following commands:
 	void bpm(uint32_t duration, uint32_t onTime, uint8_t hueUpdateTime);
 	void juggle(uint32_t duration, uint32_t onTime );
 
-## JSON
+# Command Basics
 
-The JSON properties are as follows:
+Each command has its own input variables, but most commands have a base set of variables.  Specifically, things like duration and repeat can be set for most commands, as can relay and notify on complete.  
 
-    cmd = command
-    noc = notify on completion
-    rly = relay (yes=1, no=0)
-    rn = relay nodes; JSON array of node IDs
-    fps = frames per second (0-255)
-    udtime = update time
-    p = pattern (0-255)
-    pl = pattern length (1-8)
-    d = duration (0-2^32)
-    r = repeat (0-255)
-    dir = direction. 0=LEFT, 1=RIGHT
-    fb = fade by (0-255)
-    pwin = probability
-    ca = clear after
-    ce = clear end
-    onc = on color
-    offc = off color
-    ont = on time
-    offt = off time
-    bt = bounce time
-    ft = fade time
-    fi = fade increment
-    st = status
-    nid = node index
-    i = intensity
-    idx = index
-    s = show
-    uid = unique ID
+* Notify On Complete = true | false; when the command is complete, sends a message to the node's response channel
+* Duration = 0-2^32; the amount of time to run specified in milliseconds
+* Repeat = 0-256; the number of times to repeat the sequence.
 
-Match the JSON keys to the variable specified by the C signatures.  The node-red element helps allow in understanding the code.
+If duration and repeat are both set, the first one to expire will end the command.  If neither are set, the command will run until a new command is issued.
 
 # Recommended Setting
 
