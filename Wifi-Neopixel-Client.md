@@ -60,7 +60,7 @@ You can have up to 255 nodes, though is hasn't been tested with that many.
 
 ## Command Syntax
 
-Commands are JSON formatted strings.  The detailed JSON attributes are described in detail here. Simply provide a key and value for each required parameter and send the command.  
+Commands are JSON formatted [strings](https://github.com/cyberreefguru/WifiNeoPixels/wiki/Command-Structure).  The detailed JSON properties are described in detail [here](https://github.com/cyberreefguru/WifiNeoPixels/wiki/Command-Structure). Simply provide a key and value for each required property and send the command.  
 
 I have created a Node Red [node](https://github.com/cyberreefguru/node-red/tree/master/nodes/node-red-contrib-led-animator) node that can send all commands with all the parameters.  By manipulating the values, you can get some very interesting effects. See recommended command values [here](https://github.com/cyberreefguru/WifiNeoPixels/wiki/Recommended-Settings).
 
@@ -77,6 +77,20 @@ The response string will have the following variables set:
 * nid = the node's node ID
 * uid = unique ID sent with the original command; you can use this to associate completion messages with command messages.
 * st = status of command; STATUS_SUCCESS (0x01) | STATUS_ERROR (0x10)
+
+## Command Basics
+
+Each command has its own input variables, but most commands have a base set of variables.  Specifically, things like duration and repeat can be set for most commands, as can relay and notify on complete.  
+
+* Notify On Complete = true | false; when the command is complete, sends a message to the node's response channel
+* Duration = 0-2^32; the amount of time to run specified in milliseconds
+* Repeat = 0-256; the number of times to repeat the sequence.
+
+If duration and repeat are both set, the first one to expire will end the command.  If neither are set, the command will run until a new command is issued.
+
+## Recommended Settings
+
+The [recommended](https://github.com/cyberreefguru/WifiNeoPixels/wiki/Recommended-Settings) settings for some of the functions can be found here.
 
 # API
 The client accepts the following commands:
@@ -105,16 +119,3 @@ The client accepts the following commands:
 	void bpm(uint32_t duration, uint32_t onTime, uint8_t hueUpdateTime);
 	void juggle(uint32_t duration, uint32_t onTime );
 
-# Command Basics
-
-Each command has its own input variables, but most commands have a base set of variables.  Specifically, things like duration and repeat can be set for most commands, as can relay and notify on complete.  
-
-* Notify On Complete = true | false; when the command is complete, sends a message to the node's response channel
-* Duration = 0-2^32; the amount of time to run specified in milliseconds
-* Repeat = 0-256; the number of times to repeat the sequence.
-
-If duration and repeat are both set, the first one to expire will end the command.  If neither are set, the command will run until a new command is issued.
-
-# Recommended Setting
-
-The [recommended](https://github.com/cyberreefguru/WifiNeoPixels/wiki/Recommended-Settings) settings for some of the functions can be found here.
