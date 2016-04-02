@@ -73,9 +73,9 @@ The client accepts the following commands:
     void stack(uint16_t repeat, uint32_t duration, uint8_t direction, CRGB onColor, CRGB offColor, uint32_t onTime, uint8_t clearEnd);
     void fillRandom(uint16_t repeat, uint32_t duration, CRGB onColor, CRGB offColor, uint32_t onTime, uint32_t offTime, uint8_t clearAfter, uint8_t clearEnd);
 
-    void rainbow(uint32_t duration, uint8_t glitterProbability, CRGB glitterColor, uint8_t fps);
-    void rainbowFade(uint32_t duration, uint8_t fps);
-	void confetti(uint32_t duration, CRGB color, uint8_t fadeBy, uint8_t fps);
+    void rainbow(uint32_t duration, uint8_t glitterProbability, CRGB glitterColor, uint32_t onTime, uint8_t hueUpdateTime);
+    void rainbowFade(uint32_t duration, uint32_t onTime);
+	void confetti(uint32_t duration, CRGB color, uint8_t fadeBy, uint32_t onTime, uint8_t hueUpdateTime);
 	void cylon(uint16_t repeat, uint32_t duration, CRGB color, uint32_t fadeTime, uint8_t fps);
 	void bpm(uint32_t duration, uint8_t fps);
 	void juggle(uint32_t duration, uint8_t fps);
