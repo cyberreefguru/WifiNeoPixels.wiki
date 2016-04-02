@@ -12,7 +12,8 @@ Getting the setting adjusted for any specific routine can be a little challengin
 * Cylon
   * FPS = 10-20; How fast the pixels move left to right; higher is faster
   * Fade Time = 10-20; amount of time each pixel spends fading from onColor to Black; higher is longer fade time.
-  * Hue Update Time = 1-10; higher = slower rainbow cycle
+  * On Color - the color to fade; 0 = rainbow.  Hue Update Time required.
+  * Hue Update Time = 1-10; Only required for onColor = 0; higher = slower rainbow cycle
 
 * Confetti
   * Hue Update Time = 1; only meaningful when onColor = 0.  Higher means slower hue update time.
