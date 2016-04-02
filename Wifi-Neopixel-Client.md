@@ -62,8 +62,17 @@ You can have up to 255 nodes, though it hasn't been tested with that many.
 
 Commands are JSON formatted [strings](https://github.com/cyberreefguru/WifiNeoPixels/wiki/Command-Structure).  The detailed JSON properties are described in detail [here](https://github.com/cyberreefguru/WifiNeoPixels/wiki/Command-Structure). Simply provide a key and value for each required property and send the command.  Here are some examples:
 
-`{"cmd":1,"uid":79085949,"noc":1,"rly":0,"s":0,"idx":0,"p":1,"pl":NaN,"d":0,"r":0,"dir":0,"fb":200,"pwin":0,"ca":0,"ce":0,"onc":255,"offc":0,"ont":250,"offt":250,"bt":250,"ft":250,"fi":25,"fps":120,"udtime":20,"i":200}
-crg/led/resp/1 {"cmd":94,"nid":1,"uid":79085949,"st":1}`
+* Fills string with blue and notifies when complete:
+`{"cmd":1,"uid":79085949,"noc":1,"rly":0,"s":0,"idx":0,"p":1,"pl":NaN,"d":0,"r":0,"dir":0,"fb":200,"pwin":0,"ca":0,"ce":0,"onc":255,"offc":0,"ont":250,"offt":250,"bt":250,"ft":250,"fi":25,"fps":120,"udtime":20,"i":200}`
+
+* Rotates Blue and White Pattern
+`{"cmd":17,"uid":16435621,"noc":0,"rly":0,"s":0,"idx":0,"p":51,"pl":NaN,"d":0,"r":0,"dir":1,"fb":200,"pwin":0,"ca":0,"ce":0,"onc":16777215,"offc":255,"ont":400,"offt":400,"bt":250,"ft":250,"fi":25,"fps":120,"udtime":20,"i":200}`
+
+* Bounces Single Magenta Pixel Left and Right
+`{"cmd":19,"uid":6207982,"noc":0,"rly":0,"s":0,"idx":0,"p":129,"pl":1,"d":0,"r":0,"dir":1,"fb":5,"pwin":0,"ca":1,"ce":1,"onc":16711935,"offc":0,"ont":50,"offt":0,"bt":50,"ft":250,"fi":25,"fps":120,"udtime":20,"i":200}`
+
+* Red Confetti (Popping LEDs with fade out)
+`{"cmd":34,"uid":31741528,"noc":0,"rly":0,"s":0,"idx":0,"p":0,"pl":NaN,"d":0,"r":0,"dir":0,"fb":15,"pwin":80,"ca":0,"ce":0,"onc":16711680,"offc":0,"ont":50,"offt":250,"bt":250,"ft":250,"fi":25,"fps":20,"udtime":1,"i":200}`
 
 I have created a Node Red [node](https://github.com/cyberreefguru/node-red/tree/master/nodes/node-red-contrib-led-animator) node that can send all commands with all the parameters.  By manipulating the values, you can get some very interesting effects. See recommended command values [here](https://github.com/cyberreefguru/WifiNeoPixels/wiki/Recommended-Settings).
 
