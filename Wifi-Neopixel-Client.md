@@ -57,7 +57,6 @@ Commands are JSON as described below.  Simply provide a key and value for each r
 # API
 The client accepts the following commands:
 
-	CRGB getPixel(int16_t index);
 	void setPixel(int16_t index, CRGB color, uint8_t show);
     void fill(CRGB color, uint8_t show);
     void fillPattern(uint8_t pattern, CRGB onColor, CRGB offColor);
