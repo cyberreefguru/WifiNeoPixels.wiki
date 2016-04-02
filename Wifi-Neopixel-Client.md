@@ -88,6 +88,10 @@ Each command has its own input variables, but most commands have a base set of v
 
 If duration and repeat are both set, the first one to expire will end the command.  If neither are set, the command will run until a new command is issued.
 
+Relay allows any node to "forward" the command to another node.  The relay property is a comma delimited list of node IDs.  The receiving node will execute the command and then send the command to the next node in the list.  This allows chaining effects across a wide array of nodes with a single command. 
+
+**NOTE:** You should set a repeat or duration value when relaying commands.  Without a defined "end" to the command, the node will wait until a new command is received before relaying to the next node.  This maybe desirable or not depending on what you are trying to accomplish.
+
 ## Recommended Settings
 
 The [recommended](https://github.com/cyberreefguru/WifiNeoPixels/wiki/Recommended-Settings) settings for some of the functions can be found here.
@@ -118,4 +122,3 @@ The client accepts the following commands:
 	void cylon(uint16_t repeat, uint32_t duration, CRGB color, uint32_t fadeTime, uint8_t fps, uint8_t hueUpdateTime);
 	void bpm(uint32_t duration, uint32_t onTime, uint8_t hueUpdateTime);
 	void juggle(uint32_t duration, uint32_t onTime );
-
