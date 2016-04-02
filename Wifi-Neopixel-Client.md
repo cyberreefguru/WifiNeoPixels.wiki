@@ -57,10 +57,12 @@ Commands are JSON as described below.  Simply provide a key and value for each r
 # API
 The client accepts the following commands:
 
+	CRGB getPixel(int16_t index);
 	void setPixel(int16_t index, CRGB color, uint8_t show);
     void fill(CRGB color, uint8_t show);
     void fillPattern(uint8_t pattern, CRGB onColor, CRGB offColor);
 
+    void wipe(uint16_t repeat, uint32_t duration, uint8_t direction, CRGB onColor, CRGB offColor, uint32_t onTime, uint32_t offTime, uint8_t clearAfter, uint8_t clearEnd);
     void rotatePattern(uint16_t repeat, uint32_t duration, uint8_t pattern, uint8_t direction, CRGB onColor, CRGB offColor, uint32_t onTime, uint32_t offTime);
     void scrollPattern(uint16_t repeat, uint32_t duration, uint8_t pattern, uint8_t patternLength, uint8_t direction, CRGB onColor, CRGB offColor, uint32_t onTime, uint32_t offTime, uint8_t clearAfter, uint8_t clearEnd);
     void bounce(uint16_t repeat, uint32_t duration, uint8_t pattern, uint8_t patternLength, uint8_t direction, CRGB onColor, CRGB offColor, uint32_t onTime, uint32_t offTime, uint32_t bounceTime, uint8_t clearAfter, uint8_t clearEnd);
@@ -76,9 +78,9 @@ The client accepts the following commands:
     void rainbow(uint32_t duration, uint8_t glitterProbability, CRGB glitterColor, uint32_t onTime, uint8_t hueUpdateTime);
     void rainbowFade(uint32_t duration, uint32_t onTime);
 	void confetti(uint32_t duration, CRGB color, uint8_t fadeBy, uint32_t onTime, uint8_t hueUpdateTime);
-	void cylon(uint16_t repeat, uint32_t duration, CRGB color, uint32_t fadeTime, uint8_t fps);
-	void bpm(uint32_t duration, uint8_t fps);
-	void juggle(uint32_t duration, uint8_t fps);
+	void cylon(uint16_t repeat, uint32_t duration, CRGB color, uint32_t fadeTime, uint8_t fps, uint8_t hueUpdateTime);
+	void bpm(uint32_t duration, uint32_t onTime, uint8_t hueUpdateTime);
+	void juggle(uint32_t duration, uint32_t onTime );
 
 ## JSON
 
